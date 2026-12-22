@@ -4,7 +4,7 @@ Portfolio de LMV Mizegele, développé avec Next.js, React et TypeScript.
 
 ## Démarrage
 
-Installez Node.js 20.9 ou supérieur, puis lancez `npm install` et `npm run dev`. Le site est accessible à http://localhost:3000.
+Installez Node.js 22 et pnpm 11.25.0, puis lancez `pnpm install` et `pnpm run dev`. Le site est accessible à http://localhost:3000.
 
 ## Personnalisation
 
@@ -12,7 +12,7 @@ Les coordonnées, projets de démonstration et services se trouvent dans `lib/co
 
 ## Vérification
 
-Exécutez `npm run build` pour générer le site statique dans `out/`. Pour reproduire le chemin GitHub Pages, définissez `GITHUB_PAGES=true` avant la compilation.
+Exécutez `pnpm run build` pour générer le site statique dans `out/`. Pour reproduire le chemin GitHub Pages, définissez `GITHUB_PAGES=true` avant la compilation.
 
 ## Déploiement
 
