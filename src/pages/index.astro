@@ -1,22 +1,143 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Navbar from '../components/Navbar.astro';
-import Hero from '../components/Hero.astro';
-import About from '../components/About.astro';
-import Skills from '../components/Skills.astro';
-import Projects from '../components/Projects.astro';
-import Services from '../components/Services.astro';
-import Process from '../components/Process.astro';
-import Contact from '../components/Contact.astro';
-import Footer from '../components/Footer.astro';
----
+import { PERSONAL, SOCIAL, SKILLS, PROJECTS, SERVICES, PROCESS, SITE } from '../config';
+import '../styles/portfolio.css';
 
-<BaseLayout>
-  <Hero />
-  <About />
-  <Skills />
-  <Projects />
-  <Services />
-  <Process />
-  <Contact />
-</BaseLayout>
+const nav = [
+  { id: 'projets', label: 'Projets' },
+  { id: 'services', label: 'Services' },
+  { id: 'apropos', label: 'À propos' },
+];
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={SITE.description} />
+    <meta name="theme-color" content="#f7f7f2" />
+    <link rel="icon" type="image/svg+xml" href={import.meta.env.BASE_URL.replace(/\/$/, '') + '/favicon.svg'} />
+    <title>{SITE.title}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="#accueil" aria-label="LMV Digital, accueil">
+          <span class="brand-mark" aria-hidden="true">L.</span><span>LMV Digital</span>
+        </a>
+        <nav class="desktop-nav" aria-label="Navigation principale">
+          {nav.map(item => <a href={'#' + item.id}>{item.label}</a>)}
+        </nav>
+        <a class="header-contact" href="#contact">Parlons de votre projet <span aria-hidden="true">↗</span></a>
+        <details class="mobile-menu">
+          <summary>Menu</summary>
+          <nav aria-label="Navigation mobile">
+            {nav.map(item => <a href={'#' + item.id}>{item.label}</a>)}
+            <a href="#contact">Contact</a>
+          </nav>
+        </details>
+      </div>
+    </header>
+    <main id="contenu">
+      <section class="hero" id="accueil">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="status-dot"></span> Développeur web freelance</p>
+            <h1>Des sites web qui donnent vie à <em>vos idées.</em></h1>
+            <p class="hero-description">Je suis {PERSONAL.fullName}, développeur web basé à {PERSONAL.location}. Je crée des interfaces soignées, rapides et adaptées à tous les écrans.</p>
+            <div class="actions">
+              <a class="button primary" href="#projets">Découvrir mes projets <span aria-hidden="true">↗</span></a>
+              <a class="button secondary" href="#contact">Me contacter</a>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="art-grid"></div>
+            <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+            <div class="browser">
+              <div class="browser-bar"><i></i><i></i><i></i><span>lmv / studio</span></div>
+              <div class="browser-body">
+                <div class="browser-side"><b>L.</b><i></i><i></i><i></i></div>
+                <div class="browser-main">
+                  <div class="mini-label"></div><div class="mini-title"></div><div class="mini-line"></div>
+                  <svg viewBox="0 0 240 105" preserveAspectRatio="none">
+                    <defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#91a9ff" stop-opacity=".65"/><stop offset="1" stop-color="#91a9ff" stop-opacity="0"/></linearGradient></defs>
+                    <path d="M0 84 C25 85 33 55 55 62 S88 75 106 48 S137 57 155 37 S184 49 202 22 S226 19 240 6 L240 105 L0 105Z" fill="url(#area)"/>
+                    <path d="M0 84 C25 85 33 55 55 62 S88 75 106 48 S137 57 155 37 S184 49 202 22 S226 19 240 6" fill="none" stroke="#b5c5ff" stroke-width="3"/>
+                  </svg>
+                  <div class="mini-cards"><i></i><i></i><i></i></div>
+                </div>
+              </div>
+            </div>
+            <span class="art-caption">LMV DIGITAL / WEB STUDIO</span>
+          </div>
+        </div>
+      </section>
+      <section class="section work" id="projets">
+        <div class="wrap">
+          <div class="section-heading"><div><p class="eyebrow">01 / Portfolio</p><h2>Projets sélectionnés</h2></div>
+            <p>Des démonstrations techniques qui explorent différents types d’interfaces.</p></div>
+          <div class="project-grid">
+            {PROJECTS.map((project, i) => (
+              <article class="project-card">
+                <div class={'project-art art-' + project.mockupType} aria-hidden="true">
+                  <div class="art-window"><div class="art-window-bar"><i></i><i></i><i></i></div>
+                    <div class="art-window-content"><div class="art-shape"></div><div class="art-lines"><i></i><i></i><i></i></div></div>
+                  </div>
+                  <span class="art-number">0{i + 1}</span>
+                </div>
+                <div class="project-copy">
+                  <p class="project-type">{project.badge}</p>
+                  <h3>{project.title}</h3>
+                  <p class="project-tagline">{project.tagline}</p>
+                  <p class="project-description">{project.description}</p>
+                  <ul class="tags" aria-label="Technologies">{project.tags.map(tag => <li>{tag}</li>)}</ul>
+                  {(project.demoUrl || project.repoUrl) && <div class="project-links">
+                    {project.demoUrl && <a href={project.demoUrl}>Voir la démo ↗</a>}
+                    {project.repoUrl && <a href={project.repoUrl}>Code source ↗</a>}
+                  </div>}
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section class="section services" id="services">
+        <div class="wrap">
+          <p class="eyebrow">02 / Prestations</p><h2>Comment je peux vous aider</h2>
+          <div class="service-grid">{SERVICES.map((service, i) => (
+            <article class="service-card"><span class="service-number">0{i + 1}</span><h3>{service.title}</h3><p>{service.description}</p></article>
+          ))}</div>
+        </div>
+      </section>
+      <section class="section" id="apropos">
+        <div class="wrap about-grid">
+          <div><p class="eyebrow">03 / À propos</p><h2>Mon approche du web</h2>
+            <p class="body-copy">{PERSONAL.bio} Je privilégie une structure claire, une navigation accessible et une attention constante aux détails.</p>
+          </div>
+          <div class="skills-panel"><h3>Compétences & outils</h3>
+            <ul class="tags">{[...SKILLS.frontend, ...SKILLS.tools].map(skill => <li>{skill}</li>)}</ul>
+          </div>
+        </div>
+      </section>
+      <section class="section process">
+        <div class="wrap"><p class="eyebrow">04 / Méthode</p><h2>Les étapes du projet</h2>
+          <ol class="process-list">{PROCESS.map(step => <li><span>0{step.step}</span><div><h3>{step.title}</h3><p>{step.description}</p></div></li>)}</ol>
+        </div>
+      </section>
+      <section class="contact-section" id="contact">
+        <div class="wrap contact-inner"><div><p class="eyebrow">05 / Contact</p><h2>Un projet en tête ?</h2>
+          <p>Écrivez-moi pour discuter de vos besoins.</p></div>
+          <div class="actions"><a class="button light" href={'mailto:' + PERSONAL.email}>Envoyer un e-mail ↗</a>
+            <a class="button contact-outline" href={'https://wa.me/' + PERSONAL.whatsapp}>WhatsApp ↗</a></div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer"><div class="wrap footer-inner"><span>© {new Date().getFullYear()} {PERSONAL.fullName}</span>
+      <div><a href={SOCIAL.github}>GitHub ↗</a><a href={SOCIAL.linkedin}>LinkedIn ↗</a></div></div></footer>
+    <script>
+      const menu = document.querySelector<HTMLDetailsElement>('.mobile-menu');
+      menu?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { if (menu) menu.open = false; }));
+      document.addEventListener('keydown', event => { if (event.key === 'Escape' && menu?.open) { menu.open = false; menu.querySelector('summary')?.focus(); } });
+    </script>
+  </body>
+</html>
